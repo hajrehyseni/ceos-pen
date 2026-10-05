@@ -103,6 +103,7 @@ serve(async (req) => {
 
   let q = supabase.from("channel_variants").select("*").eq("channel", "x").eq("status", "approved");
   if (variantId) q = q.eq("id", variantId);
+  if (body.post_id) q = q.eq("post_id", body.post_id);
   const { data: variants } = await q.limit(5);
   if (!variants || variants.length === 0) {
     return new Response(JSON.stringify({ published: 0, note: "no approved X variants" }), {

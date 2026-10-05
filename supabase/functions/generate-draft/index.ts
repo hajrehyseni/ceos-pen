@@ -477,7 +477,10 @@ serve(async (req) => {
   try {
     const now = new Date();
     const dayOfWeek = now.getDay();
-    const pillar = DAY_PILLARS[dayOfWeek];
+    let reqBody: any = {};
+    try { reqBody = await req.json(); } catch { /* ok */ }
+    const override = typeof reqBody?.pillar_override === "string" ? reqBody.pillar_override : null;
+    const pillar = override && PILLAR_LABELS[override] ? override : DAY_PILLARS[dayOfWeek];
     if (!pillar) throw new Error(`No content pillar for day ${dayOfWeek}`);
     const pillarLabel = PILLAR_LABELS[pillar];
 
