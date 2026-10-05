@@ -5,7 +5,16 @@
 // permissions enabled in the Developer Portal (default is Read only).
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
-import { hmac } from "https://deno.land/x/hmac@v2.0.1/mod.ts";
+
+/** HMAC-SHA1 (base64) via Web Crypto — no external deps. */
+async function hmacSha1Base64(key: string, message: string): Promise<string> {
+  const enc = new TextEncoder();
+  const cryptoKey = await crypto.subtle.importKey(
+    "raw", enc.encode(key), { name: "HMAC", hash: "SHA-1" }, false, ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", cryptoKey, enc.encode(message));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
