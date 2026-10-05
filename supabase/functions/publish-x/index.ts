@@ -5,7 +5,16 @@
 // permissions enabled in the Developer Portal (default is Read only).
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
-import { hmac } from "https://deno.land/x/hmac@v2.0.1/mod.ts";
+
+/** HMAC-SHA1 (base64) via Web Crypto — no external deps. */
+async function hmacSha1Base64(key: string, message: string): Promise<string> {
+  const enc = new TextEncoder();
+  const cryptoKey = await crypto.subtle.importKey(
+    "raw", enc.encode(key), { name: "HMAC", hash: "SHA-1" }, false, ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", cryptoKey, enc.encode(message));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -21,12 +30,12 @@ function pct(s: string): string {
 }
 
 /** OAuth 1.0a Authorization header for a JSON POST body (body is NOT signed). */
-function oauth1Header(
+async function oauth1Header(
   method: "POST",
   url: string,
   extraQuery: Record<string, string>,
   ck: string, cs: string, at: string, ats: string,
-): string {
+): Promise<string> {
   const oauth: Record<string, string> = {
     oauth_consumer_key: ck,
     oauth_nonce: crypto.randomUUID().replace(/-/g, ""),
@@ -40,7 +49,7 @@ function oauth1Header(
     .map((k) => `${pct(k)}=${pct(params[k])}`).join("&");
   const base = `${method}&${pct(url)}&${pct(paramStr)}`;
   const key = `${pct(cs)}&${pct(ats)}`;
-  const sig = hmac("sha1", key, base, "utf8", "base64") as string;
+  const sig = await hmacSha1Base64(key, base);
   oauth.oauth_signature = sig;
   return "OAuth " + Object.keys(oauth).sort()
     .map((k) => `${pct(k)}="${pct(oauth[k])}"`).join(", ");
@@ -53,7 +62,7 @@ async function postTweet(
   const body: any = { text };
   if (reply_to) body.reply = { in_reply_to_tweet_id: reply_to };
   const url = `${X_API}/tweets`;
-  const auth = oauth1Header("POST", url, {}, ck, cs, at, ats);
+  const auth = await oauth1Header("POST", url, {}, ck, cs, at, ats);
   const r = await fetch(url, {
     method: "POST",
     headers: { Authorization: auth, "Content-Type": "application/json" },
@@ -103,6 +112,7 @@ serve(async (req) => {
 
   let q = supabase.from("channel_variants").select("*").eq("channel", "x").eq("status", "approved");
   if (variantId) q = q.eq("id", variantId);
+  if (body.post_id) q = q.eq("post_id", body.post_id);
   const { data: variants } = await q.limit(5);
   if (!variants || variants.length === 0) {
     return new Response(JSON.stringify({ published: 0, note: "no approved X variants" }), {

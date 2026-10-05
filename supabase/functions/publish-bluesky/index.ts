@@ -49,6 +49,7 @@ serve(async (req) => {
   try { body = await req.json(); } catch { /* ok */ }
   let q = supabase.from("channel_variants").select("*").eq("channel", "bluesky").eq("status", "approved");
   if (body.variant_id) q = q.eq("id", body.variant_id);
+  if (body.post_id) q = q.eq("post_id", body.post_id);
   const { data: variants } = await q.limit(5);
   if (!variants?.length) {
     return new Response(JSON.stringify({ published: 0 }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });

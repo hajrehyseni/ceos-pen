@@ -81,8 +81,17 @@ serve(async (req) => {
       const { parsed, usage } = await callClaude(claudeKey, `SOURCE POST:\n${p.content}`);
       totalCost += ((usage?.input_tokens ?? 0) * 3 + (usage?.output_tokens ?? 0) * 15) / 1_000_000;
 
+      // If variants already exist for this post, this is a manual regenerate.
+      // Never auto-approve or re-publish those — that would duplicate live posts
+      // on X/Threads/Bluesky. Force them back to draft for review instead.
+      const { data: existing } = await supabase
+        .from("channel_variants")
+        .select("id, status")
+        .eq("post_id", p.id);
+      const isRegenerate = (existing ?? []).length > 0;
+
       // Auto-approve variants only when the source post cleared the same gate as auto-publish.
-      const autoApprove = p.verification_status === "passed" && p.engagement_estimate === "high";
+      const autoApprove = !isRegenerate && p.verification_status === "passed" && p.engagement_estimate === "high";
       const initialStatus = autoApprove ? "approved" : "draft";
 
       const rows = (["x", "threads", "bluesky"] as const)
@@ -109,7 +118,7 @@ serve(async (req) => {
         }
       }
 
-      results.push({ post_id: p.id, variants: rows.length, auto_approved: autoApprove });
+      results.push({ post_id: p.id, variants: rows.length, auto_approved: autoApprove, regenerated: isRegenerate });
     } catch (e) {
       console.error(`repurpose ${p.id} failed:`, e);
       results.push({ post_id: p.id, error: String(e) });
