@@ -30,12 +30,12 @@ function pct(s: string): string {
 }
 
 /** OAuth 1.0a Authorization header for a JSON POST body (body is NOT signed). */
-function oauth1Header(
+async function oauth1Header(
   method: "POST",
   url: string,
   extraQuery: Record<string, string>,
   ck: string, cs: string, at: string, ats: string,
-): string {
+): Promise<string> {
   const oauth: Record<string, string> = {
     oauth_consumer_key: ck,
     oauth_nonce: crypto.randomUUID().replace(/-/g, ""),
