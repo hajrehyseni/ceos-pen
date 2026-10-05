@@ -49,7 +49,7 @@ async function oauth1Header(
     .map((k) => `${pct(k)}=${pct(params[k])}`).join("&");
   const base = `${method}&${pct(url)}&${pct(paramStr)}`;
   const key = `${pct(cs)}&${pct(ats)}`;
-  const sig = hmac("sha1", key, base, "utf8", "base64") as string;
+  const sig = await hmacSha1Base64(key, base);
   oauth.oauth_signature = sig;
   return "OAuth " + Object.keys(oauth).sort()
     .map((k) => `${pct(k)}="${pct(oauth[k])}"`).join(", ");
@@ -62,7 +62,7 @@ async function postTweet(
   const body: any = { text };
   if (reply_to) body.reply = { in_reply_to_tweet_id: reply_to };
   const url = `${X_API}/tweets`;
-  const auth = oauth1Header("POST", url, {}, ck, cs, at, ats);
+  const auth = await oauth1Header("POST", url, {}, ck, cs, at, ats);
   const r = await fetch(url, {
     method: "POST",
     headers: { Authorization: auth, "Content-Type": "application/json" },
