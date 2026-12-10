@@ -9,8 +9,8 @@ const corsHeaders = {
 };
 
 const CLAUDE_MODEL = "claude-sonnet-5-5";
-const INPUT_COST_PER_TOKEN = 3 / 1_000_000;
-const OUTPUT_COST_PER_TOKEN = 15 / 1_000_000;
+const INPUT_COST_PER_TOKEN = 2 / 1_000_000;
+const OUTPUT_COST_PER_TOKEN = 10 / 1_000_000;
 
 const REPURPOSE_SYSTEM = `You are CEO PEN — Hajre's ghostwriter. You're repurposing a previously high-performing post. RULES:
 - Keep the same underlying insight or moment, but tell it from a DIFFERENT angle: new hook, different opening scene, different framing, different ending.

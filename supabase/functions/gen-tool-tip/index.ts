@@ -123,7 +123,7 @@ Write the tool tip post. Return JSON now.`;
     }).select("id").single();
     if (error) throw new Error(`Insert failed: ${error.message}`);
 
-    const cost = (inTokens * 3 + outTokens * 15) / 1_000_000;
+    const cost = (inTokens * 2 + outTokens * 10) / 1_000_000;
     await supabase.from("agent_log").insert({
       action: "tool_tip_generated",
       api_cost_usd: parseFloat(cost.toFixed(6)),

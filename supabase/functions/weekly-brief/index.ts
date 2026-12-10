@@ -165,8 +165,8 @@ ${flops.map((p, i) => `${i + 1}. [${p.pillar} / ${p.hook_pattern ?? "?"} / eng=$
 
   const { parsed, usage } = await callClaude(claudeKey, userMessage);
 
-  const inCost = ((usage?.input_tokens ?? 0) * 3) / 1_000_000;
-  const outCost = ((usage?.output_tokens ?? 0) * 15) / 1_000_000;
+  const inCost = ((usage?.input_tokens ?? 0) * 2) / 1_000_000;
+  const outCost = ((usage?.output_tokens ?? 0) * 10) / 1_000_000;
 
   const weekStartDate = weekStart.toISOString().slice(0, 10);
   const { error } = await supabase.from("weekly_briefs").upsert({

@@ -28,7 +28,7 @@ async function classify(
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: "claude-3-5-haiku-20241022",
+      model: "claude-haiku-5-5",
       max_tokens: 2000,
       system: CLASSIFIER_SYSTEM,
       messages: [{ role: "user", content: userMsg }],
@@ -60,7 +60,7 @@ async function summariseResonance(
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: "claude-3-5-haiku-20241022",
+      model: "claude-haiku-5-5",
       max_tokens: 400,
       system: "You summarise what real LinkedIn readers respond to. Return 4-6 short bullets: 3 angles that RESONATE (positive/lead-signal comments) and 2 friction points to AVOID (critical/negative). British English. No preamble.",
       messages: [{ role: "user", content: `Recent classified comments:\n${sample}` }],

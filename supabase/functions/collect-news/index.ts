@@ -56,8 +56,8 @@ const PILLAR_SEARCH_QUERIES: Record<string, string[]> = {
 const CLAUDE_NEWS_MODEL = "claude-sonnet-5-5";
 
 // Claude Sonnet pricing
-const INPUT_COST_PER_TOKEN = 3 / 1_000_000;
-const OUTPUT_COST_PER_TOKEN = 15 / 1_000_000;
+const INPUT_COST_PER_TOKEN = 2 / 1_000_000;
+const OUTPUT_COST_PER_TOKEN = 10 / 1_000_000;
 
 interface RSSArticle {
   title: string;

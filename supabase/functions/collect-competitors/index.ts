@@ -97,8 +97,8 @@ serve(async (req) => {
 
       const user = `Competitor: ${c.name ?? c.handle}\nURL: ${c.profile_url}\n\nRECENT PUBLIC ACTIVITY (markdown):\n${markdown}`;
       const { parsed, usage } = await callClaude(claudeKey, user);
-      const inCost = ((usage?.input_tokens ?? 0) * 3) / 1_000_000;
-      const outCost = ((usage?.output_tokens ?? 0) * 15) / 1_000_000;
+      const inCost = ((usage?.input_tokens ?? 0) * 2) / 1_000_000;
+      const outCost = ((usage?.output_tokens ?? 0) * 10) / 1_000_000;
       totalCost += inCost + outCost;
 
       const items = Array.isArray(parsed.items) ? parsed.items.slice(0, 3) : [];

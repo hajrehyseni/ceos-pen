@@ -79,7 +79,7 @@ serve(async (req) => {
   for (const p of posts) {
     try {
       const { parsed, usage } = await callClaude(claudeKey, `SOURCE POST:\n${p.content}`);
-      totalCost += ((usage?.input_tokens ?? 0) * 3 + (usage?.output_tokens ?? 0) * 15) / 1_000_000;
+      totalCost += ((usage?.input_tokens ?? 0) * 2 + (usage?.output_tokens ?? 0) * 10) / 1_000_000;
 
       // If variants already exist for this post, this is a manual regenerate.
       // Never auto-approve or re-publish those — that would duplicate live posts

@@ -120,7 +120,7 @@ serve(async (req) => {
     if (updErr) throw new Error(`Update failed: ${updErr.message}`);
 
     const cost =
-      (r.inputTokens * 3) / 1_000_000 + (r.outputTokens * 15) / 1_000_000;
+      (r.inputTokens * 2) / 1_000_000 + (r.outputTokens * 10) / 1_000_000;
 
     await supabase.from("agent_log").insert({
       action: "tone_tune",
