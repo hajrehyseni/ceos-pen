@@ -9,7 +9,7 @@ export const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-export const CLAUDE_MODEL = "claude-sonnet-4-5";
+export const CLAUDE_MODEL = "claude-sonnet-5-5";
 
 export const VOICE_RULES = `You are CEO PEN ghostwriting for Hajrë, founder of London Royal Academy (LRA).
 Voice: warm, human, slightly witty British founder. Conversational, clever-but-simple, occasionally cheeky.

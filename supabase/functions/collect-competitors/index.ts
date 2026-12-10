@@ -13,7 +13,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CLAUDE_MODEL = "claude-sonnet-4-5";
+const CLAUDE_MODEL = "claude-sonnet-5-5";
 const FIRECRAWL_V2 = "https://api.firecrawl.dev/v2";
 
 const EXTRACT_SYSTEM = `You read the public activity of a competitor CEO and extract 1-3 fresh talking points that Hajrë Hyseni (London Royal Academy — AI + executive training) could react to.

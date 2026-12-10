@@ -9,7 +9,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CLAUDE_MODEL = "claude-sonnet-4-5";
+const CLAUDE_MODEL = "claude-sonnet-5-5";
 
 const SYSTEM = `You repurpose a LinkedIn post by Hajrë Hyseni (London Royal Academy — AI + exec training) into channel-native variants.
 Voice: British, dry, warm, operator-CEO. No hashtags, no emojis, no corporate cliches. Never fabricate — only use facts from the source post.

@@ -15,7 +15,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CLAUDE_MODEL = "claude-sonnet-4-5";
+const CLAUDE_MODEL = "claude-sonnet-5-5";
 
 const BRIEF_SYSTEM = `You are a no-nonsense chief of staff writing a weekly LinkedIn brief for Hajrë Hyseni (CEO, London Royal Academy).
 
